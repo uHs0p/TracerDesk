@@ -1,0 +1,36 @@
+# Secrets
+.env
+*.env
+
+# Build artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+*.out
+*.test
+
+# Go
+/bin/
+/dist/
+coverage.out
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local research / scratch files (adjust if you want to keep some)
+Claude_Research/
+*.txt
+problems*.txt
