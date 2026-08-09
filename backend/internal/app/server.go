@@ -3,6 +3,8 @@ package app
 import (
 	"net/http"
 	"time"
+	"tracerdesk/backend/internal/blockchain"
+	"tracerdesk/backend/internal/cache"
 	"tracerdesk/backend/internal/config"
 	"tracerdesk/backend/internal/db"
 	"tracerdesk/backend/internal/http/router"
@@ -19,7 +21,11 @@ func NewServer() (*http.Server, func(), error) {
 		return nil, nil, err
 	}
 
-	mux := router.New(cfg.MLServiceURL, 10*time.Second)
+	walletProfileCache := cache.NewWalletProfileCache(cfg.RedisHost, cfg.RedisPort)
+	etherscanClient := blockchain.NewEtherscanClient(cfg.EtherscanAPIKey, 10*time.Second)
+	blockchainService := blockchain.NewService(etherscanClient, walletProfileCache)
+
+	mux := router.New(cfg.MLServiceURL, 10*time.Second, blockchainService)
 
 	server := &http.Server{
 		Addr:    ":8080",
@@ -27,6 +33,7 @@ func NewServer() (*http.Server, func(), error) {
 	}
 
 	cleanup := func() {
+		_ = walletProfileCache.Close()
 		_ = dbConn.Close()
 	}
 

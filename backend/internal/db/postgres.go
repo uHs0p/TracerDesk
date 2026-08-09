@@ -8,7 +8,7 @@ import (
 	"tracerdesk/backend/internal/config"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
-)
+)	
 
 func OpenAndPing(cfg config.Config, timeout time.Duration) (*sql.DB, error) {
 	dsn := fmt.Sprintf("postgres://%s:%s@%s:%s/%s?sslmode=disable", cfg.DBUser, cfg.DBPassword, cfg.DBHost, cfg.DBPort, cfg.DBName)
